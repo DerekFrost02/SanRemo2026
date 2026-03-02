@@ -1,0 +1,23 @@
+services:
+
+  mysql:
+    image: mysql:9.1.0
+    container_name: sanremo2026_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: pluto
+      MYSQL_DATABASE: sanremo
+    ports: 
+      - 3311:3305
+    volumes:
+      - sanremo2026_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8094:80
+    environment:
+      - PMA_ARBITRARY=1
+      
+volumes:
+  sanremo2026_data:
