@@ -2,6 +2,8 @@ package it.diegotaioli.sanremo.services;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import it.diegotaioli.sanremo.exceptions.ResourceNotFoundException;
@@ -28,6 +30,22 @@ public class SongService {
 					() ->new ResourceNotFoundException("Evento con id = " + id + " non trovato")
 		);
 		return event;
+	}
+	
+	public Song insertEvent(Song requestSong) {
+		Song songInserted = this.songReposit.save(requestSong);
+		return songInserted;
+	}
+	
+	public Song updateEvent(Long id, Song requestSong) {
+		requestSong.setId(id);
+		Song songUpdated = this.songReposit.save(requestSong);
+		return songUpdated;
+	}
+	
+	public ResponseEntity<?> deleteEventById(Long id) {
+		this.songReposit.deleteById(id);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
 	}
 	
 	
