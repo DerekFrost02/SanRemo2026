@@ -1,4 +1,4 @@
-package it.diegotaioli;
+package it.diegotaioli.sanremo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

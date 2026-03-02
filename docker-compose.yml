@@ -7,7 +7,7 @@ services:
       MYSQL_ROOT_PASSWORD: pluto
       MYSQL_DATABASE: sanremo
     ports: 
-      - 3311:3305
+      - 3305:3306
     volumes:
       - sanremo2026_data:/var/lib/mysql
 
