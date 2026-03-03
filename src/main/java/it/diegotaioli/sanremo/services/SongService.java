@@ -27,7 +27,7 @@ public class SongService {
 	{
 		Song event = this.songReposit.findById(id)
 				.orElseThrow(
-					() ->new ResourceNotFoundException("Evento con id = " + id + " non trovato")
+					() ->new ResourceNotFoundException("Canzone con id = " + id + " non trovato")
 		);
 		return event;
 	}

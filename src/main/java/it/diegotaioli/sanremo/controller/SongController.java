@@ -1,7 +1,9 @@
 package it.diegotaioli.sanremo.controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.diegotaioli.sanremo.exceptions.BadRequestException;
@@ -21,6 +24,7 @@ import it.diegotaioli.sanremo.services.SongService;
 import jakarta.validation.Valid;
 
 @RestController
+@RequestMapping("api/songs")
 public class SongController {
 	
 	private SongService songServ;
@@ -29,26 +33,20 @@ public class SongController {
 		this.songServ = songServ;
 	}
 	
-	@GetMapping("api")
-	public ResponseEntity<String> home(){
-		return ResponseEntity.ok("up");
-	}
-	
-	@GetMapping("api/sanremo")
+	@GetMapping()
 	public ResponseEntity<List<Song>> index(){
 		List<Song> songs = this.songServ.getAll();
 		return ResponseEntity.ok(songs);
 	}
 	
-	@GetMapping("api/sanremo/{id}")
-	public ResponseEntity<Song> indexById(@PathVariable String id) throws ResourceNotFoundException
+	@GetMapping("/{id}")
+	public ResponseEntity<Song> indexById(@PathVariable Long id) throws ResourceNotFoundException
 	{
-		Long chiave = Long.parseLong(id);
-		Song song = this.songServ.getById(chiave);
+		Song song = this.songServ.getById(id);
 		return ResponseEntity.ok(song);
 	}
 	
-	@PostMapping("api/sanremo")
+	@PostMapping()
 	public ResponseEntity<Song> store(
 			@Valid @RequestBody Song requestSong,
 			BindingResult result
@@ -63,7 +61,7 @@ public class SongController {
 		return new ResponseEntity<>(songInserted, HttpStatus.CREATED);
 	}
 	
-	@PutMapping("api/events/{id}")
+	@PutMapping("/{id}")
 	public ResponseEntity<Song> update(
 		@PathVariable Long id,
 		@Valid @RequestBody Song eventRequest,
@@ -78,7 +76,7 @@ public class SongController {
 		return ResponseEntity.status(HttpStatus.OK).body(songUpdated);
 	}
 	
-	@DeleteMapping("api/events/{id}")
+	@DeleteMapping("/{id}")
 	public void destroy(@PathVariable Long id) {
 		
 	}
