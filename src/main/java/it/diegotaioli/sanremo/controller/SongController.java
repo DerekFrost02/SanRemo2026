@@ -57,7 +57,7 @@ public class SongController {
 			throw new BadRequestException(errors);
 		}
 		
-		Song songInserted = this.songServ.insertEvent(requestSong);
+		Song songInserted = this.songServ.insertSong(requestSong);
 		return new ResponseEntity<>(songInserted, HttpStatus.CREATED);
 	}
 	
@@ -72,13 +72,13 @@ public class SongController {
 			result.getAllErrors().forEach(error -> errors.add(error.getDefaultMessage()));
 			throw new BadRequestException(errors);
 		}
-		Song songUpdated = this.songServ.updateEvent(id, eventRequest);
+		Song songUpdated = this.songServ.updateSong(id, eventRequest);
 		return ResponseEntity.status(HttpStatus.OK).body(songUpdated);
 	}
 	
 	@DeleteMapping("/{id}")
 	public void destroy(@PathVariable Long id) {
-		
+		this.songServ.deleteSongById(id);
 	}
 
 }

@@ -25,25 +25,25 @@ public class SongService {
 	
 	public Song getById(Long id) throws ResourceNotFoundException
 	{
-		Song event = this.songReposit.findById(id)
+		Song song = this.songReposit.findById(id)
 				.orElseThrow(
 					() ->new ResourceNotFoundException("Canzone con id = " + id + " non trovato")
 		);
-		return event;
+		return song;
 	}
 	
-	public Song insertEvent(Song requestSong) {
+	public Song insertSong(Song requestSong) {
 		Song songInserted = this.songReposit.save(requestSong);
 		return songInserted;
 	}
 	
-	public Song updateEvent(Long id, Song requestSong) {
+	public Song updateSong(Long id, Song requestSong) {
 		requestSong.setId(id);
 		Song songUpdated = this.songReposit.save(requestSong);
 		return songUpdated;
 	}
 	
-	public ResponseEntity<?> deleteEventById(Long id) {
+	public ResponseEntity<Song> deleteSongById(Long id) {
 		this.songReposit.deleteById(id);
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
 	}
